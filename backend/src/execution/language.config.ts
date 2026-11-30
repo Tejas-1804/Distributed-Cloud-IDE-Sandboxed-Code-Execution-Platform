@@ -69,7 +69,7 @@ export function buildExecutionCommandSpec(params: {
 }): ExecutionCommandSpec {
   const safePath = validateSafeEntryFilePath(params.entryFilePath);
   const safeExecId = params.executionId.replace(/[^a-zA-Z0-9_-]/g, '');
-  const tempDir = `/tmp/exec_${safeExecId}`;
+  const tempDir = `/workspace/.cloudide-build/exec_${safeExecId}`;
   const containerSourcePath = `/workspace/${safePath}`;
 
   switch (params.language) {

@@ -79,14 +79,14 @@ export function buildHardenedContainerConfig(params: {
     PidsLimit: limits.pidsLimit,
     AutoRemove: false,
     Tmpfs: {
-      '/tmp': 'rw,nosuid,size=256m',
+      '/tmp': 'rw,noexec,nosuid,size=64m',
     },
   };
 
   if (limits.readonlyRootfs) {
     hostConfig.ReadonlyRootfs = true;
     hostConfig.Tmpfs = {
-      '/tmp': 'rw,nosuid,size=256m',
+      '/tmp': 'rw,noexec,nosuid,size=64m',
       '/workspace': 'rw,nosuid,size=128m',
     };
   }
@@ -97,10 +97,10 @@ export function buildHardenedContainerConfig(params: {
     WorkingDir: '/workspace',
     // Run as non-root UID 1000 when using custom Cloud IDE sandbox images
     User: isCustomImage ? '1000:1000' : undefined,
-    Cmd: ['/bin/sh', '-c', 'mkdir -p /workspace && while sleep 3600; do :; done'],
+    Cmd: ['/bin/sh', '-c', 'mkdir -p /workspace /workspace/.cloudide-build/tmp && while sleep 3600; do :; done'],
     Tty: false,
     OpenStdin: false,
-    Env: ['TERM=xterm-256color', 'HOME=/workspace', 'LANG=C.UTF-8'],
+    Env: ['TERM=xterm-256color', 'HOME=/workspace', 'LANG=C.UTF-8', 'TMPDIR=/workspace/.cloudide-build/tmp', 'GOCACHE=/workspace/.cloudide-build/go-cache'],
     Labels: {
       'cloudide.managed': 'true',
       'cloudide.workspaceId': workspace._id.toString(),

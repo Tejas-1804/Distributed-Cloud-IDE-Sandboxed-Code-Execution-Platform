@@ -43,16 +43,10 @@ export function getLanguageImageSpec(language: SupportedLanguage): LanguageImage
 }
 
 export function getDefaultContainerLimits(language: SupportedLanguage): ContainerLimits {
-  const memoryLimitMb =
-    language === 'java'
-      ? Math.max(env.CONTAINER_MEMORY_LIMIT_MB, 512)
-      : env.CONTAINER_MEMORY_LIMIT_MB;
-
-  const cpuLimitNum =
-    language === 'java' ? Math.max(env.CONTAINER_CPU_LIMIT, 1.0) : env.CONTAINER_CPU_LIMIT;
-
-  const pidsLimit =
-    language === 'java' ? Math.max(env.CONTAINER_PIDS_LIMIT, 96) : env.CONTAINER_PIDS_LIMIT;
+  const needsCompilerHeadroom = ['java', 'go', 'rust'].includes(language);
+  const memoryLimitMb = needsCompilerHeadroom ? Math.max(env.CONTAINER_MEMORY_LIMIT_MB, 768) : env.CONTAINER_MEMORY_LIMIT_MB;
+  const cpuLimitNum = needsCompilerHeadroom ? Math.max(env.CONTAINER_CPU_LIMIT, 1.0) : env.CONTAINER_CPU_LIMIT;
+  const pidsLimit = needsCompilerHeadroom ? Math.max(env.CONTAINER_PIDS_LIMIT, 96) : env.CONTAINER_PIDS_LIMIT;
 
   return {
     memoryLimitMb,
@@ -85,14 +79,14 @@ export function buildHardenedContainerConfig(params: {
     PidsLimit: limits.pidsLimit,
     AutoRemove: false,
     Tmpfs: {
-      '/tmp': 'rw,noexec,nosuid,size=64m',
+      '/tmp': 'rw,nosuid,size=256m',
     },
   };
 
   if (limits.readonlyRootfs) {
     hostConfig.ReadonlyRootfs = true;
     hostConfig.Tmpfs = {
-      '/tmp': 'rw,noexec,nosuid,size=64m',
+      '/tmp': 'rw,nosuid,size=256m',
       '/workspace': 'rw,nosuid,size=128m',
     };
   }

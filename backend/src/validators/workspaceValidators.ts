@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const supportedLanguageSchema = z.enum(['python', 'javascript', 'java', 'c', 'cpp']);
+export const supportedLanguageSchema = z.enum(['python', 'javascript', 'java', 'c', 'cpp', 'go', 'rust', 'php', 'ruby', 'bash']);
 export const starterTemplateSchema = z.enum(['empty', 'hello-world', 'basic-web']);
 
 export const createWorkspaceSchema = z.object({
@@ -23,7 +23,7 @@ export const updateWorkspaceSchema = z
 
 export const listWorkspacesQuerySchema = z.object({
   search: z.string().trim().optional(),
-  language: z.enum(['all', 'python', 'javascript', 'java', 'c', 'cpp']).optional().default('all'),
+  language: z.enum(['all', 'python', 'javascript', 'java', 'c', 'cpp', 'go', 'rust', 'php', 'ruby', 'bash']).optional().default('all'),
   sortBy: z.enum(['createdAt', 'updatedAt', 'name']).optional().default('updatedAt'),
   sortOrder: z.enum(['asc', 'desc']).optional().default('desc'),
   page: z.coerce.number().int().min(1).optional().default(1),

@@ -39,6 +39,12 @@ services:
     image: cloudide-sandbox-cpp:13
     profiles: ['images']
 
+  sandbox-polyglot:
+    build:
+      context: ../docker/polyglot
+    image: cloudide-sandbox-polyglot:latest
+    profiles: ['images']
+
   backend:
     build:
       context: ../../backend

@@ -1,0 +1,21 @@
+:root {
+  --bs-primary: #5865e8;
+  --bs-primary-rgb: 88, 101, 232;
+  --bs-link-color: #5865e8;
+  --bs-link-hover-color: #4652d6;
+  --bs-border-radius: 0.6rem;
+}
+html.dark {
+  --bs-body-bg: #0b1020;
+  --bs-body-color: #edf1ff;
+  --bs-border-color: #2a3651;
+}
+.btn { font-weight: 600; border-radius: 0.6rem; }
+.btn-primary {
+  --bs-btn-bg: var(--brand-accent);
+  --bs-btn-border-color: var(--brand-accent);
+  --bs-btn-hover-bg: var(--brand-accent-hover);
+  --bs-btn-hover-border-color: var(--brand-accent-hover);
+}
+.card { border-color: var(--border); background: var(--surface); color: var(--text-primary); }
+.form-control, .form-select { border-radius: 0.6rem; border-color: var(--border); }

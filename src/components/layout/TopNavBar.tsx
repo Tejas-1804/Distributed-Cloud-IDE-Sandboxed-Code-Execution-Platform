@@ -24,7 +24,7 @@ import { useCollabStore } from '../../store/useCollabStore';
 import { useExecutionStore } from '../../store/useExecutionStore';
 import { useThemeStore } from '../../store/useThemeStore';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
-import { getLanguageMeta } from '../../utils/language';
+import { detectSupportedLanguage, getLanguageMeta } from '../../utils/language';
 import { PWAInstallButton } from '../common/PWAInstallButton';
 
 interface TopNavBarProps {
@@ -117,6 +117,12 @@ export function TopNavBar({
       return;
     }
 
+    const executionLanguage = detectSupportedLanguage(activeFile.path);
+    if (!executionLanguage) {
+      toast.error('This file type is editable, but does not have an execution runtime configured.');
+      return;
+    }
+
     const content =
       drafts[activeFile.id] ?? activeFile.content;
 
@@ -126,8 +132,7 @@ export function TopNavBar({
       await runCode({
         workspaceId: activeWorkspace.id,
         entryFilePath: activeFile.path,
-        language:
-          activeFile.language as typeof activeWorkspace.language,
+        language: executionLanguage,
         code: content,
       });
     } catch (err) {
@@ -277,7 +282,7 @@ export function TopNavBar({
             type="button"
             onClick={() => void handleStopClick()}
             title="Stop active execution"
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[#DC2626] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            className="btn btn-danger btn-sm flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-white"
           >
             <Square className="h-3 w-3 fill-current" />
             <span>Stop</span>
@@ -295,7 +300,7 @@ export function TopNavBar({
                 ? `Run ${activeFile.name}`
                 : 'Select a source file to execute'
             }
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--brand-accent)] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn btn-primary btn-sm flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5 fill-current" />
             <span>Run</span>

@@ -40,7 +40,7 @@ const executionEnvironmentSchema = new Schema<IExecutionEnvironment>(
     },
     language: {
       type: String,
-      enum: ['python', 'javascript', 'java', 'c', 'cpp'],
+      enum: ['python', 'javascript', 'java', 'c', 'cpp', 'go', 'rust', 'php', 'ruby', 'bash'],
       required: true,
     },
     environmentTemplate: {

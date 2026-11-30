@@ -39,7 +39,7 @@ const executionRecordSchema = new Schema<IExecutionRecord>(
     filename: { type: String, required: true, maxlength: 260 },
     language: {
       type: String,
-      enum: ['python', 'javascript', 'java', 'c', 'cpp'],
+      enum: ['python', 'javascript', 'java', 'c', 'cpp', 'go', 'rust', 'php', 'ruby', 'bash'],
       required: true,
     },
     status: {

@@ -1,6 +1,6 @@
 import { AppError } from './AppError.js';
 
-export type SupportedLanguage = 'python' | 'javascript' | 'java' | 'c' | 'cpp';
+export type SupportedLanguage = 'python' | 'javascript' | 'java' | 'c' | 'cpp' | 'go' | 'rust' | 'php' | 'ruby' | 'bash';
 export type StarterTemplate = 'empty' | 'hello-world' | 'basic-web';
 
 const INVALID_CHARS = /[\\:*?"<>|\0]/;
@@ -72,6 +72,12 @@ export function detectLanguageFromFilename(filename: string): string {
       return 'typescript';
     case 'java':
       return 'java';
+    case 'go': return 'go';
+    case 'rs': return 'rust';
+    case 'php': return 'php';
+    case 'rb': return 'ruby';
+    case 'sh':
+    case 'bash': return 'shell';
     case 'c':
     case 'h':
       return 'c';
@@ -250,6 +256,11 @@ int main() {
 }
 `,
     },
+    go: { entryPath: 'src/main.go', code: `package main\n\nimport "fmt"\n\nfunc main() { fmt.Println("Hello from ${workspaceName}!") }\n` },
+    rust: { entryPath: 'src/main.rs', code: `fn main() { println!("Hello from ${workspaceName}!"); }\n` },
+    php: { entryPath: 'src/index.php', code: `<?php\necho "Hello from ${workspaceName}!\\n";\n` },
+    ruby: { entryPath: 'src/main.rb', code: `puts "Hello from ${workspaceName}!"\n` },
+    bash: { entryPath: 'src/main.sh', code: `#!/usr/bin/env bash\necho "Hello from ${workspaceName}!"\n` },
   };
 
   const selected = starterByLanguage[language];

@@ -50,6 +50,7 @@ interface ExecutionState {
     language: SupportedLanguage;
     code: string;
   }) => Promise<void>;
+  runProgram: (params: { workspaceId: string; entryFilePath: string; language: SupportedLanguage; code: string }) => Promise<void>;
   stopCurrentExecution: () => Promise<void>;
 }
 
@@ -318,6 +319,8 @@ export const useExecutionStore = create<ExecutionState>((set, get) => ({
       });
     }
   },
+
+  runProgram: (params) => get().runCode(params),
 
   stopCurrentExecution: async () => {
     const state = get();

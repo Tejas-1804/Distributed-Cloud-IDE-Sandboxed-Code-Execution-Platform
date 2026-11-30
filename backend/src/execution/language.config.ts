@@ -13,6 +13,7 @@ const EXTENSION_LANGUAGE_MAP: Record<string, SupportedLanguage> = {
   '.cpp': 'cpp',
   '.cc': 'cpp',
   '.cxx': 'cpp',
+  '.go': 'go', '.rs': 'rust', '.php': 'php', '.rb': 'ruby', '.sh': 'bash', '.bash': 'bash',
 };
 
 const SAFE_ENTRY_PATH_PATTERN = /^[a-zA-Z0-9_./-]+$/;
@@ -28,7 +29,7 @@ export function inferExecutionLanguage(
   if (explicitLanguage) return explicitLanguage;
   throw new AppError(
     400,
-    `Unsupported file extension "${ext || '(none)'}". Supported languages: Python (.py), JavaScript (.js), Java (.java), C (.c), C++ (.cpp).`,
+    `Unsupported file extension "${ext || '(none)'}". Supported languages: Python (.py), JavaScript (.js), Java (.java), C (.c), C++ (.cpp), Go (.go), Rust (.rs), PHP (.php), Ruby (.rb), Bash (.sh).`,
     'UNSUPPORTED_EXECUTION_LANGUAGE',
   );
 }
@@ -128,5 +129,17 @@ export function buildExecutionCommandSpec(params: {
         runCmd: [binaryPath],
       };
     }
+    case 'go':
+      return { requiresCompile: false, workingDir: '/workspace', tempDir, runCmd: ['go', 'run', containerSourcePath] };
+    case 'rust': {
+      const binaryPath = `${tempDir}/program.out`;
+      return { requiresCompile: true, workingDir: '/workspace', tempDir, compileCmd: ['rustc', '-O', containerSourcePath, '-o', binaryPath], runCmd: [binaryPath] };
+    }
+    case 'php':
+      return { requiresCompile: false, workingDir: '/workspace', tempDir, runCmd: ['php', '-d', 'display_errors=1', containerSourcePath] };
+    case 'ruby':
+      return { requiresCompile: false, workingDir: '/workspace', tempDir, runCmd: ['ruby', containerSourcePath] };
+    case 'bash':
+      return { requiresCompile: false, workingDir: '/workspace', tempDir, runCmd: ['bash', containerSourcePath] };
   }
 }

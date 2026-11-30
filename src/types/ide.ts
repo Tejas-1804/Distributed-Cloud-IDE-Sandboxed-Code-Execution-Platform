@@ -1,4 +1,4 @@
-export type SupportedLanguage = 'python' | 'javascript' | 'java' | 'c' | 'cpp';
+export type SupportedLanguage = 'python' | 'javascript' | 'java' | 'c' | 'cpp' | 'go' | 'rust' | 'php' | 'ruby' | 'bash';
 
 export type MonacoLanguage =
   | 'python'
@@ -7,6 +7,11 @@ export type MonacoLanguage =
   | 'java'
   | 'c'
   | 'cpp'
+  | 'go'
+  | 'rust'
+  | 'php'
+  | 'ruby'
+  | 'shell'
   | 'html'
   | 'css'
   | 'json'

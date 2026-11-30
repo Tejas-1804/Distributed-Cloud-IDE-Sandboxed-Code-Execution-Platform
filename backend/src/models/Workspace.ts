@@ -50,7 +50,7 @@ const workspaceSchema = new Schema<IWorkspace>(
     },
     language: {
       type: String,
-      enum: ['python', 'javascript', 'java', 'c', 'cpp'],
+      enum: ['python', 'javascript', 'java', 'c', 'cpp', 'go', 'rust', 'php', 'ruby', 'bash'],
       required: true,
       default: 'python',
     },

@@ -379,6 +379,11 @@ int main() {
 }
 `,
     },
+    go: { entryPath: 'src/main.go', code: `package main\n\nimport "fmt"\n\nfunc main() { fmt.Println("Hello from ${workspaceName}!") }\n` },
+    rust: { entryPath: 'src/main.rs', code: `fn main() { println!("Hello from ${workspaceName}!"); }\n` },
+    php: { entryPath: 'src/index.php', code: `<?php\necho "Hello from ${workspaceName}!\\n";\n` },
+    ruby: { entryPath: 'src/main.rb', code: `puts "Hello from ${workspaceName}!"\n` },
+    bash: { entryPath: 'src/main.sh', code: `#!/usr/bin/env bash\necho "Hello from ${workspaceName}!"\n` },
   };
 
   const selected = starterByLanguage[language];

@@ -5,7 +5,7 @@ const objectIdRegex = /^[a-fA-F0-9]{24}$/;
 export const runExecutionSchema = z.object({
   workspaceId: z.string().regex(objectIdRegex, 'Valid workspaceId is required'),
   entryFilePath: z.string().min(1, 'entryFilePath is required').max(260),
-  language: z.enum(['python', 'javascript', 'java', 'c', 'cpp']).optional(),
+  language: z.enum(['python', 'javascript', 'java', 'c', 'cpp', 'go', 'rust', 'php', 'ruby', 'bash']).optional(),
   stdin: z.string().max(16384).optional(),
   timeoutMs: z.coerce.number().int().min(1000).max(60000).optional(),
 });

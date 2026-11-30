@@ -44,7 +44,22 @@ export const SUPPORTED_LANGUAGES: LanguageMeta[] = [
     extension: 'cpp',
     color: '#6366F1',
   },
+  { id: 'go', label: 'Go', runtimeLabel: 'Go toolchain', extension: 'go', color: '#00ADD8' },
+  { id: 'rust', label: 'Rust', runtimeLabel: 'Rust compiler', extension: 'rs', color: '#DEA584' },
+  { id: 'php', label: 'PHP', runtimeLabel: 'PHP CLI', extension: 'php', color: '#777BB4' },
+  { id: 'ruby', label: 'Ruby', runtimeLabel: 'Ruby interpreter', extension: 'rb', color: '#CC342D' },
+  { id: 'bash', label: 'Bash', runtimeLabel: 'GNU Bash', extension: 'sh', color: '#4EAA25' },
 ];
+
+export function detectSupportedLanguage(filename: string): SupportedLanguage | null {
+  const extension = filename.toLowerCase().split('.').pop() ?? '';
+  const aliases: Record<string, SupportedLanguage> = {
+    py: 'python', pyw: 'python', js: 'javascript', mjs: 'javascript', cjs: 'javascript', jsx: 'javascript',
+    java: 'java', c: 'c', h: 'c', cpp: 'cpp', cc: 'cpp', cxx: 'cpp', hpp: 'cpp',
+    go: 'go', rs: 'rust', php: 'php', rb: 'ruby', sh: 'bash', bash: 'bash',
+  };
+  return aliases[extension] ?? null;
+}
 
 export function getLanguageMeta(language: SupportedLanguage): LanguageMeta {
   return SUPPORTED_LANGUAGES.find((l) => l.id === language) ?? SUPPORTED_LANGUAGES[0];
@@ -68,6 +83,12 @@ export function detectMonacoLanguage(filename: string): MonacoLanguage {
       return 'typescript';
     case 'java':
       return 'java';
+    case 'go': return 'go';
+    case 'rs': return 'rust';
+    case 'php': return 'php';
+    case 'rb': return 'ruby';
+    case 'sh':
+    case 'bash': return 'shell';
     case 'c':
     case 'h':
       return 'c';
@@ -102,6 +123,11 @@ export function getMonacoLanguageLabel(lang: MonacoLanguage): string {
     java: 'Java',
     c: 'C',
     cpp: 'C++',
+    go: 'Go',
+    rust: 'Rust',
+    php: 'PHP',
+    ruby: 'Ruby',
+    shell: 'Shell',
     html: 'HTML',
     css: 'CSS',
     json: 'JSON',
